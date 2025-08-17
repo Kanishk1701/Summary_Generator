@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Notes Summarizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Meeting Notes Summarizer</h1>
+            <p>Upload your meeting transcript and get AI-powered summaries</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Upload Transcript -->
+            <section class="upload-section">
+                <h2>1. Upload Meeting Transcript</h2>
+                <div class="upload-area">
+                    <input type="file" id="fileInput" accept=".txt,.doc,.docx" style="display: none;">
+                    <button id="uploadBtn" class="btn btn-primary">Choose File</button>
+                    <span id="fileName" class="file-name"></span>
+                </div>
+                <div class="textarea-container">
+                    <label for="transcriptText">Or paste your transcript here:</label>
+                    <textarea id="transcriptText" placeholder="Paste your meeting transcript here..."></textarea>
+                </div>
+            </section>
+
+            <!-- Step 2: Custom Prompt -->
+            <section class="prompt-section">
+                <h2>2. Custom Instructions (Optional)</h2>
+                <textarea id="customPrompt" placeholder="e.g., 'Summarize in bullet points for executives' or 'Highlight only action items'"></textarea>
+                <p class="help-text">Leave empty to use default summarization style</p>
+            </section>
+
+            <!-- Step 3: Generate Summary -->
+            <section class="generate-section">
+                <button id="generateBtn" class="btn btn-success" disabled>Generate Summary</button>
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <span>Generating summary...</span>
+                </div>
+            </section>
+
+            <!-- Step 4: Summary Output -->
+            <section class="summary-section" id="summarySection" style="display: none;">
+                <h2>3. Generated Summary</h2>
+                <div class="summary-container">
+                    <textarea id="summaryOutput" placeholder="Your summary will appear here..."></textarea>
+                </div>
+                
+                <!-- Email Sharing -->
+                <div class="email-section">
+                    <h3>Share via Email</h3>
+                    <div class="email-inputs">
+                        <input type="text" id="emailSubject" placeholder="Email subject (optional)" class="email-input">
+                        <input type="email" id="emailRecipients" placeholder="Enter email addresses (comma-separated)" class="email-input">
+                        <button id="sendEmailBtn" class="btn btn-secondary">Send Email</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by AI • Built for efficient meeting management</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
